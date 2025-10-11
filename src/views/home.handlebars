@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Catálogo de productos</title>
+  </head>
+  <body>
+    <h1>📦 Catálogo de productos</h1>
+
+    {{#if products.length}}
+      <ul>
+        {{#each products}}
+          <li style="margin-bottom: 10px;">
+            <strong>{{title}}</strong> - ${{price}}  
+            <br>
+            {{description}}  
+            <br>
+            <small>Categoría: {{category}} | Stock: {{stock}}</small>
+          </li>
+        {{/each}}
+      </ul>
+    {{else}}
+      <p>No hay productos cargados aún.</p>
+    {{/if}}
+  </body>
+</html>
+

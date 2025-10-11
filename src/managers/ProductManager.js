@@ -2,11 +2,12 @@ import fs from 'fs/promises';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
+// Soporte para __dirname con ESModules
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 export default class ProductManager {
-  constructor(filename) {
+  constructor(filename = 'products.json') {
     this.path = path.join(__dirname, '..', 'data', filename);
   }
 
@@ -29,7 +30,7 @@ export default class ProductManager {
 
   async getProductById(id) {
     const products = await this.#readFile();
-    return products.find((p) => p.id == id);
+    return products.find(p => p.id == id);
   }
 
   async addProduct(productData) {
@@ -56,7 +57,7 @@ export default class ProductManager {
 
   async updateProduct(id, updateData) {
     const products = await this.#readFile();
-    const index = products.findIndex((p) => p.id == id);
+    const index = products.findIndex(p => p.id == id);
     if (index === -1) return null;
 
     if ('id' in updateData) delete updateData.id;
@@ -72,8 +73,7 @@ export default class ProductManager {
 
   async deleteProduct(id) {
     const products = await this.#readFile();
-    const newProducts = products.filter((p) => p.id != id);
-
+    const newProducts = products.filter(p => p.id != id);
     if (products.length === newProducts.length) return null;
 
     await this.#writeFile(newProducts);

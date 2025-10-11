@@ -45,7 +45,6 @@ export default class CartManager {
   async addProductToCart(cartId, productId) {
     const carts = await this.#readFile();
     const cartIndex = carts.findIndex(cart => cart.id == cartId);
-
     if (cartIndex === -1) return null;
 
     const cart = carts[cartIndex];

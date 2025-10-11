@@ -1,3 +1,4 @@
+// src/routes/carts.routes.js
 import express from 'express';
 import CartManager from '../managers/CartManager.js';
 
@@ -6,42 +7,20 @@ const cartManager = new CartManager('carts.json');
 
 // POST /api/carts/
 router.post('/', async (req, res) => {
-  try {
-    const newCart = await cartManager.createCart();
-    res.status(201).json(newCart);
-  } catch (error) {
-    res.status(500).json({ error: 'Error al crear el carrito' });
-  }
+  const newCart = await cartManager.createCart();
+  res.status(201).json(newCart);
 });
 
 // GET /api/carts/:cid
 router.get('/:cid', async (req, res) => {
-  const { cid } = req.params;
-  try {
-    const cart = await cartManager.getCartById(cid);
-    if (cart) {
-      res.json(cart);
-    } else {
-      res.status(404).json({ error: 'Carrito no encontrado' });
-    }
-  } catch (error) {
-    res.status(500).json({ error: 'Error al obtener el carrito' });
-  }
+  const cart = await cartManager.getCartById(req.params.cid);
+  cart ? res.json(cart) : res.status(404).json({ error: 'Carrito no encontrado' });
 });
 
 // POST /api/carts/:cid/product/:pid
 router.post('/:cid/product/:pid', async (req, res) => {
-  const { cid, pid } = req.params;
-  try {
-    const updatedCart = await cartManager.addProductToCart(cid, pid);
-    if (updatedCart) {
-      res.json(updatedCart);
-    } else {
-      res.status(404).json({ error: 'Carrito no encontrado o error al agregar producto' });
-    }
-  } catch (error) {
-    res.status(500).json({ error: 'Error al agregar producto al carrito' });
-  }
+  const result = await cartManager.addProductToCart(req.params.cid, req.params.pid);
+  result ? res.json(result) : res.status(404).json({ error: 'Error al agregar producto' });
 });
 
 export default router;
