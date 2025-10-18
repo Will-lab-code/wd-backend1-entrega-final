@@ -1,6 +1,6 @@
 const socket = io();
 
-// 📥 Cuando recibo productos desde el servidor
+// Cuando recibo productos desde el servidor
 socket.on('update-products', (products) => {
   const list = document.getElementById('productList');
   list.innerHTML = ''; // Limpiar
@@ -15,7 +15,7 @@ socket.on('update-products', (products) => {
   });
 });
 
-// 📨 Enviar nuevo producto
+// Enviar nuevo producto
 document.getElementById('productForm').addEventListener('submit', (e) => {
   e.preventDefault();
 
@@ -35,7 +35,7 @@ document.getElementById('productForm').addEventListener('submit', (e) => {
   form.reset();
 });
 
-// ❌ Eliminar producto
+// Eliminar producto
 function deleteProduct(id) {
   socket.emit('delete-product', id);
 }

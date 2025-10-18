@@ -15,4 +15,8 @@ router.get('/realtimeproducts', async (req, res) => {
   res.render('realTimeProducts', { products })
 })
 
+router.get('/', (req, res) => {
+  res.redirect('/home');
+});
+
 export default router

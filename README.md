@@ -1,86 +1,62 @@
-# Entrega N°2 - Backend con Websockets y Handlebars
+# 🛠 Proyecto Backend: Gestión de Productos con Websockets
 
-## 📌 Descripción
-
-Este proyecto consiste en un servidor backend desarrollado con **Node.js**, utilizando **Express**, **Handlebars** como motor de plantillas y **Socket.io** para la comunicación en tiempo real.
-
-Forma parte del curso de **Programación Backend - Coderhouse**, y corresponde a la **Entrega N°2**, que extiende la entrega anterior sumando vistas y comunicación en tiempo real.
+Este proyecto es parte del curso de **Backend en Coderhouse** y tiene como objetivo implementar un servidor Express con gestión de productos, vistas con Handlebars y actualización en tiempo real mediante **Socket.io**.
 
 ---
 
 ## 🚀 Funcionalidades principales
 
-### 🏠 Vista `/home`
-- Muestra todos los productos disponibles.
-- Renderiza los datos utilizando Handlebars.
-
-### 🔁 Vista `/realtimeproducts`
-- Muestra la misma lista de productos que `/home`, pero se actualiza automáticamente en tiempo real.
-- Permite agregar y eliminar productos mediante Websockets.
-- La lista se actualiza dinámicamente sin necesidad de recargar la página.
+- API RESTful para CRUD de productos (`/api/products`)
+- Websockets para actualización de productos en tiempo real
+- Vistas renderizadas con Handlebars
+- Estilo moderno y simple con HTML + CSS
+- Separación en capas: rutas, managers, vistas
+- Servidor Express modularizado
 
 ---
 
-## ⚙️ Tecnologías utilizadas
-
-- Node.js
-- Express.js
-- Handlebars
-- Socket.io
-- JavaScript (ES Modules)
-- Bootstrap (para estilos básicos)
-
----
-
-## 📁 Estructura de carpetas
+## 📁 Estructura del proyecto
 
 ```
-src/
-├── app.js
-├── managers/
-│   ├── ProductManager.js
-│   └── CartManager.js
-├── routes/
+📦 backend
+├── public/                # Archivos estáticos (CSS, JS del cliente)
+│   └── js/realtime.js
+├── routes/                # Rutas de la API y vistas
 │   ├── products.routes.js
 │   ├── carts.routes.js
 │   └── views.routes.js
-├── views/
+├── managers/              # Lógica de negocio (ProductManager)
+│   └── ProductManager.js
+├── views/                 # Vistas Handlebars
 │   ├── layouts/
 │   │   └── main.handlebars
 │   ├── home.handlebars
-│   └── realTimeProducts.handlebars
-├── public/
-│   └── js/
-│       └── realtime.js
-├── data/
-│   ├── products.json
-│   └── carts.json
+│   └── realtimeProducts.handlebars
+├── data/                  # Almacenamiento de productos
+│   └── products.json
+├── app.js                 # Configuración principal del servidor
+└── package.json
 ```
 
 ---
 
-## 📝 Notas
+## 🌐 Rutas principales
 
-- Para ejecutar el proyecto:
-  ```bash
-  node src/app.js
-  ```
-- Asegurate de tener `"type": "module"` en tu `package.json` para usar `import` / `export`.
+### 🌍 Vistas
 
-- El archivo `.gitignore` incluye:
-  ```
-  node_modules
-  ```
+- `GET /home` → Lista de productos (vista HTML)
+- `GET /realtimeproducts` → Vista en tiempo real
 
----
+### 🔁 API REST (`/api/products`)
 
-## ✅ Estado de entrega
+- `GET /` → Obtener todos los productos
+- `GET /:pid` → Obtener producto por ID
+- `POST /` → Crear nuevo producto (JSON)
+- `PUT /:pid` → Actualizar producto existente
+- `DELETE /:pid` → Eliminar producto por ID
 
-✔️ Estructura de carpetas correcta  
-✔️ Productos renderizados con Handlebars  
-✔️ Websockets funcionando  
-✔️ Actualización en tiempo real  
-✔️ README incluido  
+### 🧠 WebSocket (Socket.io)
+- Al agregar o eliminar productos desde `/realtimeproducts`, se actualiza en tiempo real la lista de productos gracias a **Socket.io**.
 
 ---
 

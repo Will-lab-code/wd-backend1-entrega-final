@@ -1,32 +1,5 @@
 [
   {
-    "id": 1,
-    "title": "Mouse Gamer RGB",
-    "description": "Sensor óptico de alta precisión, 6 botones",
-    "code": "MOU456",
-    "price": 12500,
-    "status": true,
-    "stock": 50,
-    "category": "Periféricos",
-    "thumbnails": [
-      "img/mouse1.png",
-      "img/mouse2.png"
-    ]
-  },
-  {
-    "id": 2,
-    "title": "Teclado Mecánico",
-    "description": "Switches rojos, retroiluminado",
-    "code": "KEY789",
-    "price": 22900,
-    "status": true,
-    "stock": 18,
-    "category": "Periféricos",
-    "thumbnails": [
-      "img/teclado1.png"
-    ]
-  },
-  {
     "id": 3,
     "title": "Monitor 24'' Full HD",
     "description": "1920x1080, 75Hz, HDMI y VGA",
@@ -37,6 +10,32 @@
     "category": "Pantallas",
     "thumbnails": [
       "img/monitor1.png"
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Notebook Gamer",
+    "description": "i7, 16GB RAM, 512GB SSD",
+    "code": "NB1000",
+    "price": 350000,
+    "status": true,
+    "stock": 5,
+    "category": "Tecnología",
+    "thumbnails": [
+      "img/notebook1.png"
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Cámara Web HD",
+    "description": "Cámara 1080p para videollamadas",
+    "code": "HD1080",
+    "price": 12000,
+    "status": true,
+    "stock": 25,
+    "category": "Accesorios",
+    "thumbnails": [
+      "https://via.placeholder.com/150"
     ]
   }
 ]
