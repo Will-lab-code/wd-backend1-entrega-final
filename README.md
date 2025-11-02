@@ -70,4 +70,4 @@ src/
 **William Descarrega**  
 _CoderHouse - Comisión 77545_
 
-📧 [LinkedIn](https://www.linkedin.com/in/williamdescarrega/)
+📧 [LinkedIn](https://www.linkedin.com/in/william-descarrega/)
