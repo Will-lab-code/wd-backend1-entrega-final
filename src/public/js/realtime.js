@@ -1,21 +1,21 @@
 const socket = io();
 
-// Cuando recibo productos desde el servidor
+// 🔄 Recibir actualización de productos desde el servidor
 socket.on('update-products', (products) => {
   const list = document.getElementById('productList');
-  list.innerHTML = ''; // Limpiar
+  list.innerHTML = ''; // limpiar lista
 
   products.forEach((p) => {
     const item = document.createElement('li');
     item.innerHTML = `
       <strong>${p.title}</strong> – $${p.price}
-      <button onclick="deleteProduct(${p.id})">🗑 Eliminar</button>
+      <button onclick="deleteProduct('${p._id}')">🗑 Eliminar</button>
     `;
     list.appendChild(item);
   });
 });
 
-// Enviar nuevo producto
+// 📨 Enviar nuevo producto al servidor
 document.getElementById('productForm').addEventListener('submit', (e) => {
   e.preventDefault();
 
@@ -28,14 +28,17 @@ document.getElementById('productForm').addEventListener('submit', (e) => {
     status: true,
     stock: parseInt(form.stock.value),
     category: form.category.value,
-    thumbnails: form.thumbnails.value ? form.thumbnails.value.split(',') : []
+    thumbnails: form.thumbnails.value
+      ? form.thumbnails.value.split(',').map((t) => t.trim())
+      : [],
   };
 
   socket.emit('add-product', product);
   form.reset();
 });
 
-// Eliminar producto
+// 🗑 Eliminar producto
 function deleteProduct(id) {
   socket.emit('delete-product', id);
 }
+

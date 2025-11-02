@@ -9,8 +9,97 @@ body {
 h1 {
   text-align: center;
   color: #2c3e50;
+  margin-bottom: 10px;
 }
 
+p {
+  text-align: center;
+  color: #555;
+}
+
+/* ==== CATÁLOGO ==== */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+  max-width: 1000px;
+  margin: 30px auto;
+}
+
+.product-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.product-card h2 {
+  font-size: 1.2rem;
+  color: #2c3e50;
+  margin-bottom: 8px;
+}
+
+.product-card p {
+  margin: 4px 0;
+}
+
+.product-card small {
+  color: #777;
+}
+
+button.add-to-cart {
+  background-color: #3498db;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 10px 12px;
+  margin-top: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+button.add-to-cart:hover {
+  background-color: #2980b9;
+  transform: scale(1.03);
+}
+
+button.add-to-cart.added {
+  background-color: #27ae60;
+}
+
+/* ==== PAGINACIÓN ==== */
+.pagination {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.pagination a {
+  color: #3498db;
+  text-decoration: none;
+  font-weight: bold;
+  margin: 0 10px;
+}
+
+.pagination a:hover {
+  text-decoration: underline;
+}
+
+.pagination span {
+  color: #555;
+  font-weight: bold;
+}
+
+/* ==== FORMULARIOS (si los usás en otras vistas) ==== */
 form {
   display: flex;
   flex-wrap: wrap;
@@ -44,33 +133,11 @@ form button:hover {
   background-color: #2980b9;
 }
 
-ul#productList {
-  list-style: none;
-  padding: 0;
-  max-width: 600px;
-  margin: 0 auto;
+.add-to-cart {
+  transition: all 0.3s ease;
+  transform-origin: center;
+}
+.add-to-cart:hover {
+  transform: scale(1.03);
 }
 
-ul#productList li {
-  background: white;
-  margin-bottom: 10px;
-  padding: 15px;
-  border-radius: 6px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-ul#productList li button {
-  background-color: #e74c3c;
-  border: none;
-  color: white;
-  padding: 6px 12px;
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-ul#productList li button:hover {
-  background-color: #c0392b;
-}

@@ -1,18 +1,29 @@
 {
-  "name": "entrega1-backend",
+  "name": "entrega-final-backend",
   "version": "1.0.0",
+  "description": "Este proyecto es parte del curso de **Backend en Coderhouse** y tiene como objetivo implementar un servidor Express con gestión de productos, vistas con Handlebars y actualización en tiempo real mediante **Socket.io**.",
+  "main": "src/app.js",
   "type": "module",
-  "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node src/app.js",
+    "dev": "node --watch src/app.js"
   },
   "keywords": [],
-  "author": "",
+  "author": "William Descarrega",
   "license": "ISC",
-  "description": "",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Will-lab-code/wd-backend1.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Will-lab-code/wd-backend1/issues"
+  },
+  "homepage": "https://github.com/Will-lab-code/wd-backend1#readme",
   "dependencies": {
-    "express": "^5.1.0",
+    "express": "^4.18.2",
     "express-handlebars": "^8.0.1",
+    "mongoose": "^8.19.2",
+    "mongoose-paginate-v2": "^1.9.1",
     "socket.io": "^4.8.1"
   }
 }

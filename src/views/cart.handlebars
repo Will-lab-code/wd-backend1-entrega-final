@@ -1,0 +1,57 @@
+<h1>🛒 Carrito de compras</h1>
+
+{{#if cart.products.length}}
+  <ul id="cartList">
+    {{#each cart.products}}
+      <li style="margin-bottom: 10px;">
+        <strong>{{this.product.title}}</strong>  
+        — Cantidad: {{this.quantity}}  
+        — Precio: ${{this.product.price}}
+        <button 
+          class="remove-item" 
+          data-id="{{this.product._id}}">
+          ❌ Eliminar
+        </button>
+      </li>
+    {{/each}}
+  </ul>
+
+  <button id="clearCart" style="
+    background-color:#e74c3c;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:bold;
+  ">
+    🧹 Vaciar carrito
+  </button>
+{{else}}
+  <p>El carrito está vacío.</p>
+{{/if}}
+
+<script src="/js/cartActions.js"></script>
+
+<script>
+  // ✅ Opción 2: Mantener el contador del carrito al cambiar de vista
+  document.addEventListener("DOMContentLoaded", async () => {
+    const cartId = localStorage.getItem("cartId");
+    if (cartId) {
+      try {
+        const res = await fetch(`/api/carts/${cartId}`);
+        const data = await res.json();
+
+        // Calcula la cantidad total (sumatoria de quantities)
+        const totalItems = data.payload?.products?.reduce((acc, p) => acc + (p.quantity || 0), 0) || 0;
+
+        // Si la función global de actualización existe (definida en main.handlebars)
+        if (typeof window.updateCartCounter === "function") {
+          window.updateCartCounter(totalItems);
+        }
+      } catch (err) {
+        console.error("⚠️ Error al actualizar contador del carrito:", err);
+      }
+    }
+  });
+</script>

@@ -2,26 +2,53 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <title>Catálogo de productos</title>
+    <title>📦 Catálogo de productos</title>
+    <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <h1>📦 Catálogo de productos</h1>
+    <header>
+      <h1>📦 Catálogo de productos</h1>
+      <p>Seleccioná los productos que querés agregar a tu carrito</p>
+    </header>
 
-    {{#if products.length}}
-      <ul>
-        {{#each products}}
-          <li style="margin-bottom: 10px;">
-            <strong>{{title}}</strong> - ${{price}}  
-            <br>
-            {{description}}  
-            <br>
-            <small>Categoría: {{category}} | Stock: {{stock}}</small>
-          </li>
+    {{#if payload.length}}
+      <section class="product-grid">
+        {{#each payload}}
+          <article class="product-card">
+            <h2>{{this.title}}</h2>
+            <p>{{this.description}}</p>
+            <p><strong>${{this.price}}</strong></p>
+
+            <!-- Stock dinámico con data-stock -->
+            <p class="stock" data-stock="{{this.stock}}">
+              <small>Categoría: {{this.category}} | Stock: {{this.stock}}</small>
+            </p>
+
+            <!-- Botón con control de stock -->
+            <button
+              class="add-to-cart"
+              data-id="{{this._id}}"
+              {{#unless this.stock}}disabled{{/unless}}>
+              {{#if this.stock}}🛒 Agregar al carrito{{else}}Sin stock{{/if}}
+            </button>
+          </article>
         {{/each}}
-      </ul>
+      </section>
+
+      <nav class="pagination">
+        {{#if hasPrevPage}}
+          <a href="{{prevLink}}">⬅️ Anterior</a>
+        {{/if}}
+        <span>Página {{page}} de {{totalPages}}</span>
+        {{#if hasNextPage}}
+          <a href="{{nextLink}}">Siguiente ➡️</a>
+        {{/if}}
+      </nav>
     {{else}}
       <p>No hay productos cargados aún.</p>
     {{/if}}
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/addToCart.js"></script>
   </body>
 </html>
-
